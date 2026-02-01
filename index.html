@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESG & Sustainability Quiz</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+```
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 20px;
+        line-height: 1.6;
+    }
+
+    .container {
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .quiz-header {
+        background: white;
+        border-radius: 20px;
+        padding: 30px;
+        margin-bottom: 30px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        text-align: center;
+    }
+
+    .quiz-header h1 {
+        color: #2c3e50;
+        font-size: 2.5em;
+        margin-bottom: 10px;
+    }
+
+    .quiz-header p {
+        color: #7f8c8d;
+        font-size: 1.1em;
+    }
+
+    .score-board {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 15px;
+        padding: 20px;
+        margin-bottom: 30px;
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .score-item {
+        text-align: center;
+    }
+
+    .score-label {
+        font-size: 0.9em;
+        color: #7f8c8d;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .score-value {
+        font-size: 2em;
+        font-weight: bold;
+        color: #667eea;
+    }
+
+    .question-card {
+        background: white;
+        border-radius: 20px;
+        padding: 35px;
+        margin-bottom: 25px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        transition: transform 0.3s;
+    }
+
+    .question-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .question-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        padding-bottom: 15px;
+        border-bottom: 3px solid #667eea;
+    }
+
+    .question-number {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 8px 20px;
+        border-radius: 20px;
+        font-weight: bold;
+        font-size: 1.1em;
+    }
+
+    .question-type {
+        background: #f0f0f0;
+        padding: 5px 15px;
+        border-radius: 15px;
+        font-size: 0.9em;
+        color: #666;
+    }
+
+    .question-text {
+        font-size: 1.25em;
+        color: #2c3e50;
+        margin-bottom: 20px;
+        font-weight: 500;
+    }
+
+    .hint-box {
+        background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+        padding: 15px;
+        border-radius: 12px;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+    }
+
+    .hint-icon {
+        font-size: 1.5em;
+        margin-right: 10px;
+    }
+
+    .hint-text {
+        color: #2c3e50;
+        font-weight: 500;
+    }
+
+    .options {
+        margin: 20px 0;
+    }
+
+    .option {
+        background: #f8f9fa;
+        padding: 15px;
+        border-radius: 10px;
+        margin: 10px 0;
+        cursor: pointer;
+        transition: all 0.3s;
+        border: 2px solid transparent;
+    }
+
+    .option:hover {
+        background: #e9ecef;
+        transform: translateX(5px);
+    }
+
+    .option input {
+        margin-right: 12px;
+        cursor: pointer;
+    }
+
+    .option label {
+        cursor: pointer;
+        width: 100%;
+        display: inline-block;
+    }
+
+    .fill-blank-input {
+        width: 100%;
+        padding: 15px;
+        border: 2px solid #ddd;
+        border-radius: 10px;
+        font-size: 1.1em;
+        margin: 15px 0;
+        transition: border 0.3s;
+    }
+
+    .fill-blank-input:focus {
+        outline: none;
+        border-color: #667eea;
+    }
+
+    .show-answer-btn {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        padding: 15px 40px;
+        border-radius: 25px;
+        font-size: 1.1em;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        width: 100%;
+        margin-top: 15px;
+    }
+
+    .show-answer-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+    }
+
+    .answer-section {
+        display: none;
+        margin-top: 20px;
+        padding: 20px;
+        border-radius: 12px;
+        animation: slideDown 0.4s ease;
+    }
+
+    .answer-section.show {
+        display: block;
+    }
+
+    @keyframes slideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .answer-section.correct {
+        background: linear-gradient(135deg, #55efc4 0%, #00b894 100%);
+    }
+
+    .answer-section.incorrect {
+        background: linear-gradient(135deg, #ff7675 0%, #d63031 100%);
+    }
+
+    .answer-section.neutral {
+        background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+    }
+
+    .answer-label {
+        font-weight: bold;
+        font-size: 1.2em;
+        margin-bottom: 10px;
+        color: white;
+    }
+
+    .answer-text {
+        color: white;
+        font-size: 1.1em;
+        margin-bottom: 15px;
+    }
+
+    .explanation {
+        background: rgba(255, 255, 255, 0.95);
+        padding: 15px;
+        border-radius: 10px;
+        color: #2c3e50;
+        line-height: 1.8;
+    }
+
+    .explanation-title {
+        font-weight: bold;
+        margin-bottom: 8px;
+        color: #667eea;
+    }
+
+    .final-score {
+        background: white;
+        border-radius: 20px;
+        padding: 40px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        margin-top: 30px;
+    }
+
+    .final-score h2 {
+        color: #2c3e50;
+        font-size: 2.5em;
+        margin-bottom: 20px;
+    }
+
+    .final-percentage {
+        font-size: 4em;
+        font-weight: bold;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin: 20px 0;
+    }
+
+    .performance-message {
+        font-size: 1.3em;
+        color: #7f8c8d;
+        margin: 20px 0;
+    }
+
+    .restart-btn {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        padding: 15px 50px;
+        border-radius: 25px;
+        font-size: 1.2em;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        margin-top: 20px;
+    }
+
+    .restart-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+    }
+
+    .submit-quiz-btn {
+        background: linear-gradient(135deg, #00b894 0%, #00cec9 100%);
+        color: white;
+        border: none;
+        padding: 20px 60px;
+        border-radius: 30px;
+        font-size: 1.3em;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s;
+        box-shadow: 0 6px 20px rgba(0, 184, 148, 0.4);
+        display: block;
+        margin: 40px auto;
+    }
+
+    .submit-quiz-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(0, 184, 148, 0.6);
+    }
+
+    .progress-bar {
+        width: 100%;
+        height: 8px;
+        background: rgba(255, 255, 255, 0.3);
+        border-radius: 10px;
+        margin-top: 15px;
+        overflow: hidden;
+    }
+
+    .progress-fill {
+        height: 100%;
+        background: white;
+        transition: width 0.3s ease;
+        border-radius: 10px;
+    }
+</style>
+```
+
+</head>
+<body>
+    <div class="container">
+        <div class="quiz-header">
+            <h1>🎓 ESG & Sustainability Quiz</h1>
+            <p>Test your knowledge of Environmental, Social, and Governance principles in financial analysis</p>
+            <p style="margin-top: 10px; font-size: 0.95em; color: #95a5a6;">15 Questions • Medium Difficulty • Mixed Format</p>
+        </div>
+
+```
+    <div class="score-board">
+        <div class="score-item">
+            <div class="score-label">Questions Answered</div>
+            <div class="score-value" id="answeredCount">0 / 15</div>
+        </div>
+        <div class="score-item">
+            <div class="score-label">Current Score</div>
+            <div class="score-value" id="currentScore">0</div>
+        </div>
+        <div class="score-item">
+            <div class="score-label">Progress</div>
+            <div class="score-value" id="progressPercent">0%</div>
+        </div>
+    </div>
+
+    <div id="quizContainer">
+        <!-- Question 1 -->
+        <div class="question-card" data-question="1">
+            <div class="question-header">
+                <span class="question-number">Question 1</span>
+                <span class="question-type">Multiple Choice</span>
+            </div>
+            <div class="question-text">
+                Tesla generated $1.6 billion in 2020 by selling regulatory carbon credits. This demonstrates which ESG component creating direct financial value?
+            </div>
+            <div class="hint-box">
+                <span class="hint-icon">📍</span>
+                <span class="hint-text">Hint: Refer to Slide 1: What is ESG?</span>
+            </div>
+            <div class="options">
+                <div class="option">
+                    <input type="radio" id="q1a" name="q1" value="a">
+                    <label for="q1a">a) Social factors</label>
+                </div>
+                <div class="option">
+                    <input type="radio" id="q1b" name="q1" value="b">
+                    <label for="q1b">b) Environmental factors</label>
+                </div>
+                <div class="option">
+                    <input type="radio" id="q1c" name="q1" value="c">
+                    <label for="q1c">c) Governance factors</label>
+                </div>
+                <div class="option">
+                    <input type="radio" id="q1d" name="q1" value="d">
+                    <label for="q1d">d) None of the above</label>
+                </div>
+            </div>
+            <button class="show-answer-btn" onclick="checkAnswer(1, 'b', 'mcq')">Show Answer</button>
+            <div class="answer-section" id="answer1">
+                <div class="answer-label">✓ Correct Answer: b) Environmental factors</div>
+                <div class="explanation">
+                    <div class="explanation-title">💡 Explanation:</div>
+                    Carbon credits are part of environmental regulation. Tesla's electric vehicles produce zero emissions, allowing them to earn credits which traditional automakers must buy to meet regulatory emissions standards. This shows how environmental factors can create direct revenue streams, not just risks.
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 2 -->
+        <div class="question-card" data-question="2">
+            <div class="question-header">
+                <span class="question-number">Question 2</span>
+                <span class="question-type">True/False</span>
+            </div>
+            <div class="question-text">
+                True or False: ESG analysis judges whether companies are morally "good" or "bad."
+            </div>
+            <div class="hint-box">
+                <span class="hint-icon">📍</span>
+                <span class="hint-text">Hint: Refer to Slide 2: ESG: A Financial Lens, Not a Moral Judgment</span>
+            </div>
+            <div class="options">
+                <div class="option">
+                    <input type="radio" id="q2a" name="q2" value="true">
+                    <label for="q2a">True</label>
+                </div>
+                <div class="option">
+                    <input type="radio" id="q2b" name="q2" value="false">
+                    <label for="q2b">False</label>
+                </div>
+            </div>
+            <button class="show-answer-btn" onclick="checkAnswer(2, 'false', 'tf')">Show Answer</button>
+            <div class="answer-section" id="answer2">
+                <div class="answer-label">✓ Correct Answer: False</div>
+                <div class="explanation">
+                    <div class="explanation-title">💡 Explanation:</div>
+                    ESG does not make moral judgments about companies being "good" or "bad." Instead, it asks whether financial success can be sustained once environmental, social, and governance risks are properly understood. It's a financial risk assessment framework, not an ethical evaluation tool.
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 3 -->
+        <div class="question-card" data-question="3">
+            <div class="question-header">
+                <span class="question-number">Question 3</span>
+                <span class="question-type">Fill in the Blank</span>
+            </div>
+            <div class="question-text">
+                An ESG issue is financially __________ when it has the potential to affect revenues, costs, capital access, or business viability.
+            </div>
+            <div class="hint-box">
+                <span class="hint-icon">📍</span>
+                <span class="hint-text">Hint: Refer to Slide 3: When ESG Becomes Financial Risk</span>
+            </div>
+            <input type="text" class="fill-blank-input" id="q3input" placeholder="Type your answer here...">
+            <button class="show-answer-btn" onclick="checkAnswer(3, 'material', 'fill')">Show Answer</button>
+            <div class="answer-section" id="answer3">
+                <div class="answer-label">✓ Correct Answer: material</div>
+                <div class="explanation">
+                    <div class="explanation-title">💡 Explanation:</div>
+                    Financial materiality refers to ESG issues that have the potential to significantly impact a company's financial performance. When an ESG factor can affect revenues, costs, access to capital, regulatory exposure, or long-term viability, it becomes financially material and must be considered in investment decisions.
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 4 -->
+        <div class="question-card" data-question="4">
+            <div class="question-header">
+                <span class="question-number">Question 4</span>
+                <span class="question-type">Multiple Choice</span>
+            </div>
+            <div class="question-text">
+                Volkswagen's Dieselgate scandal cost over $35 billion through fines, lawsuits, and brand damage. Which ESG risk channel was demonstrated when credit rating agencies downgraded VW, increasing borrowing costs?
+            </div>
+            <div class="hint-box">
+                <span class="hint-icon">📍</span>
+                <span class="hint-text">Hint: Refer to Slide 3: When ESG Becomes Financial Risk</span>
+            </div>
+            <div class="options">
+                <div class="option">
+                    <input type="radio" id="q4a" name="q4" value="a">
+                    <label for="q4a">a) Regulatory risk</label>
+                </div>
+                <div class="option">
+                    <input type="radio" id="q4b" name="q4" value="b">
+                    <label for="q4b">b) Litigation risk</label>
+                </div>
+                <div class="option">
+                    <input type="radio" id="q4c" name="q4" value="c">
+                    <label for="q4c">c) Reputational risk</label>
+                </div>
+                <div class="option">
+                    <input type="radio" id="q4d" name="q4" value="d">
+                    <label for="q4d">d) Cost of capital</label>
+                </div>
+            </div>
+            <button class="show-answer-btn" onclick="checkAnswer(4, 'd', 'mcq')">Show Answer</button>
+            <div class="answer-section" id="answer4">
+                <div class="answer-label">✓ Correct Answer: d) Cost of capital</div>
+                <div class="explanation">
+                    <div class="explanation-title">💡 Explanation:</div>
+                    Cost of capital refers to the increased expense of borrowing money or raising funds. When credit rating agencies downgraded VW due to the scandal, the company faced higher interest rates on loans and difficulty accessing capital markets. All four risk channels hit VW, but this question specifically asked about the borrowing cost impact.
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 5 -->
+        <div class="question-card" data-question="5">
+            <div class="question-header">
+                <span class="question-number">Question 5</span>
+                <span class="question-type">Multiple Choice</span>
+            </div>
+            <div class="question-text">
+                CalPERS (California's pension fund) divested from tobacco in 2000, long before the industry's major decline. Which type of investor is MOST concerned with ESG risks due to long time horizons?
+            </div>
+            <div class="hint-box">
+                <span class="hint-icon">📍</span>
+                <span class="hint-text">Hint: Refer to Slide 4: The Time Horizon Problem</span>
+            </div>
+            <div class="options">
+                <div class="option">
+                    <input type="radio" id="q5a" name="q5" value="a">
+                    <label for="q5a">a) Day traders</label>
+                </div>
+                <div class="option">
+                    <input type="radio" id="q5b" name="q5" value="b">
+                    <label for="q5b">b) Pension funds</label>
+                </div>
+                <div class="option">
+                    <input type="radio" id="q5c" name="q5" value="c">
+                    <label for="q5c">c) Hedge funds</label>
+                </div>
+                <div class="option">
+                    <input type="radio" id="q5d" name="q5" value="d">
+                    <label for="q5d">d) Short sellers</label>
+                </div>
+            </div>
+            <button class="show-answer-btn" onclick="checkAnswer(5, 'b', 'mcq')">Show Answer</button>
+            <div class="answer-section" id="answer5">
+                <div class="answer-label">✓ Correct Answer: b) Pension funds</div>
+                <div class="explanation">
+                    <div class="explanation-title">💡 Explanation:</div>
+                    Pension funds invest for decades to pay future retirement benefits. ESG risks often materialize slowly over long time horizons—short-term profitability may remain strong while risks accumulate. Pension funds must consider long-term sustainability, unlike day traders focused on quick profits or hedge funds with shorter investment horizons.
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 6 -->
+        <div class="question-card" data-question="6">
+            <div class="question-header">
+                <span class="question-number">Question 6</span>
+                <span class="question-type">True/False</span>
+            </div>
+            <div class="question-text">
+                True or False: ESG risks typically materialize immediately, allowing markets to respond quickly to ESG failures.
+            </div>
+            <div class="hint-box">
+                <span class="hint-icon">📍</span>
+                <span class="hint-text">Hint: Refer to Slide 4: The Time Horizon Problem</span>
+            </div>
+            <div class="options">
+                <div class="option">
+                    <input type="radio" id="q6a" name="q6" value="true">
+                    <label for="q6a">True</label>
+                </div>
+                <div class="option">
+                    <input type="radio" id="q6b" name="q6" value="false">
+                    <label for="q6b">False</label>
+                </div>
+            </div>
+            <button class="show-answer-btn" onclick="checkAnswer(6, 'false', 'tf')">Show Answer</button>
+            <div class="answer-section" id="answer6">
+                <div class="answer-label">✓ Correct Answer: False</div>
+                <div class="explanation">
+                    <div class="explanation-title">💡 Explanation:</div>
+                    ESG risks often materialize over a longer time horizon than traditional financial metrics. Short-term profitability may remain strong even when ESG risks are accumulating, and markets do not always respond immediately to ESG failures. This is the "time horizon problem" that makes ESG particularly relevant for long-term investors.
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 7 -->
+        <div class="question-card" data-question="7">
+            <div class="question-header">
+                <span class="question-number">Question 7</span>
+                <span class="question-type">Multiple Choice</span>
+            </div>
+            <div class="question-text">
+                When the Rana Plaza factory collapsed in Bangladesh (2013), killing 1,134 garment workers, Western fashion brands faced boycotts and were forced to implement costly monitoring. This is an example of:
+            </div>
+            <div class="hint-box">
+                <span class="hint-icon">📍</span>
+                <span class="hint-text">Hint: Refer to Slide 5: How ESG Risks Destroy Value</span>
+            </div>
+            <div class="options">
+                <div class="option">
+                    <input type="radio" id="q7a" name="q7" value="a">
+                    <label for="q7a">a) Climate risk leading to stranded assets</label>
+                </div>
+                <div class="option">
+                    <input type="radio" id="q7b" name="q7" value="b">
+                    <label for="q7b">b) Social risk leading to supply chain disruption</label>
+                </div>
+                <div class="option">
+                    <input type="radio" id="q7c" name="q7" value="c">
+                    <label for="q7c">c) Governance risk leading to systemic failure</label>
+                </div>
+                <div class="option">
+                    <input type="radio" id="q7d" name="q7" value="d">
+                    <label for="q7d">d) Environmental risk leading to regulatory fines</label>
+                </div>
+            </div>
+            <button class="show-answer-btn" onclick="checkAnswer(7, 'b', 'mcq')">Show Answer</button>
+            <div class="answer-section" id="answer7">
+                <div class="answer-label">✓ Correct Answer: b) Social risk leading to supply chain disruption</div>
+                <div class="explanation">
+                    <div class="explanation-title">💡 Explanation:</div>
+                    Poor labour practices and unsafe working conditions in the supply chain created social risk that materialized into factory shutdowns, loss of suppliers, boycotts, and mandatory costly monitoring systems. This demonstrates how social factors in the supply chain can create significant financial consequences for companies.
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 8 -->
+        <div class="question-card" data-question="8">
+            <div class="question-header">
+                <span class="question-number">Question 8</span>
+                <span class="question-type">Fill in the Blank</span>
+            </div>
+            <div class="question-text">
+                Wirecard collapsed in 2020 when €1.9 billion in cash "didn't exist." This is an example of __________ risk, where weak board oversight allowed fraud to continue for years.
+            </div>
+            <div class="hint-box">
+                <span class="hint-icon">📍</span>
+                <span class="hint-text">Hint: Refer to Slide 5: How ESG Risks Destroy Value</span>
+            </div>
+            <input type="text" class="fill-blank-input" id="q8input" placeholder="Type your answer here...">
+            <button class="show-answer-btn" onclick="checkAnswer(8, 'governance', 'fill')">Show Answer</button>
+            <div class="answer-section" id="answer8">
+                <div class="answer-label">✓ Correct Answer: governance</div>
+                <div class="explanation">
+                    <div class="explanation-title">💡 Explanation:</div>
+                    Governance risk refers to failures in board oversight, executive management, risk controls, and internal systems. Wirecard's collapse demonstrates how weak governance can allow risks (in this case, massive fraud) to accumulate unnoticed, leading to complete corporate collapse and total investor loss.
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 9 -->
+        <div class="question-card" data-question="9">
+            <div class="question-header">
+                <span class="question-number">Question 9</span>
+                <span class="question-type">True/False</span>
+            </div>
+            <div class="question-text">
+                True or False: Before VW's emissions scandal broke in 2015, investors could accurately price the environmental risk because VW's ESG reports contained reliable data.
+            </div>
+            <div class="hint-box">
+                <span class="hint-icon">📍</span>
+                <span class="hint-text">Hint: Refer to Slide 6: Why ESG Information Matters to Investors</span>
+            </div>
+            <div class="options">
+                <div class="option">
+                    <input type="radio" id="q9a" name="q9" value="true">
+                    <label for="q9a">True</label>
+                </div>
+                <div class="option">
+                    <input type="radio" id="q9b" name="q9" value="false">
+                    <label for="q9b">False</label>
+                </div>
+            </div>
+            <button class="show-answer-btn" onclick="checkAnswer(9, 'false', 'tf')">Show Answer</button>
+            <div class="answer-section" id="answer9">
+                <div class="answer-label">✓ Correct Answer: False</div>
+                <div class="explanation">
+                    <div class="explanation-title">💡 Explanation:</div>
+                    Investors could NOT accurately price VW's environmental risk because the company's emissions data was fraudulent. VW installed "defeat devices" that made emissions appear compliant during testing while actual emissions were up to 40x legal limits. This demonstrates why reliable, verified ESG information is crucial—investors can't price risks they can't see.
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 10 -->
+        <div class="question-card" data-question="10">
+            <div class="question-header">
+                <span class="question-number">Question 10</span>
+                <span class="question-type">Multiple Choice</span>
+            </div>
+            <div class="question-text">
+                ESG reporting enables markets to identify risk exposure, compare firms, and incorporate ESG into capital allocation decisions. However, it does NOT:
+            </div>
+            <div class="hint-box">
+                <span class="hint-icon">📍</span>
+                <span class="hint-text">Hint: Refer to Slide 7: The Role of ESG Reporting</span>
+            </div>
+            <div class="options">
+                <div class="option">
+                    <input type="radio" id="q10a" name="q10" value="a">
+                    <label for="q10a">a) Allow comparison between companies</label>
+                </div>
+                <div class="option">
+                    <input type="radio" id="q10b" name="q10" value="b">
+                    <label for="q10b">b) Help identify ESG risk exposure</label>
+                </div>
+                <div class="option">
+                    <input type="radio" id="q10c" name="q10" value="c">
+                    <label for="q10c">c) Guarantee future profitability</label>
+                </div>
+                <div class="option">
+                    <input type="radio" id="q10d" name="q10" value="d">
+                    <label for="q10d">d) Support capital allocation decisions</label>
+                </div>
+            </div>
+            <button class="show-answer-btn" onclick="checkAnswer(10, 'c', 'mcq')">Show Answer</button>
+            <div class="answer-section" id="answer10">
+                <div class="answer-label">✓ Correct Answer: c) Guarantee future profitability</div>
+                <div class="explanation">
+                    <div class="explanation-title">💡 Explanation:</div>
+                    ESG reporting is an information mechanism that helps investors assess risks and make better decisions, but it cannot guarantee future outcomes or profitability. It provides transparency and enables better risk assessment, but business success depends on many factors beyond ESG reporting quality.
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 11 -->
+        <div class="question-card" data-question="11">
+            <div class="question-header">
+                <span class="question-number">Question 11</span>
+                <span class="question-type">Fill in the Blank</span>
+            </div>
+            <div class="question-text">
+                For an airline, carbon emissions are financially __________ because carbon taxes directly impact costs, while employee diversity programs might be stakeholder material but less financially material.
+            </div>
+            <div class="hint-box">
+                <span class="hint-icon">📍</span>
+                <span class="hint-text">Hint: Refer to Slide 8: What ESG Issues Actually Matter?</span>
+            </div>
+            <input type="text" class="fill-blank-input" id="q11input" placeholder="Type your answer here...">
+            <button class="show-answer-btn" onclick="checkAnswer(11, 'material', 'fill')">Show Answer</button>
+            <div class="answer-section" id="answer11">
+                <div class="answer-label">✓ Correct Answer: material</div>
+                <div class="explanation">
+                    <div class="explanation-title">💡 Explanation:</div>
+                    Financial materiality focuses on ESG issues that affect a company's financial performance and cash flows. For airlines, carbon emissions directly impact costs through carbon taxes and regulations (financially material). Diversity programs matter to stakeholders but may have less direct financial impact unless they affect recruitment costs or compliance.
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 12 -->
+        <div class="question-card" data-question="12">
+            <div class="question-header">
+                <span class="question-number">Question 12</span>
+                <span class="question-type">Multiple Choice</span>
+            </div>
+            <div class="question-text">
+                Shell publishes detailed climate scenario analysis showing how a 2°C warming target would affect oil demand and financial returns through 2050. Which framework is Shell most likely using?
+            </div>
+            <div class="hint-box">
+                <span class="hint-icon">📍</span>
+                <span class="hint-text">Hint: Refer to Slide 9: ESG Reporting Frameworks</span>
+            </div>
+            <div class="options">
+                <div class="option">
+                    <input type="radio" id="q12a" name="q12" value="a">
+                    <label for="q12a">a) GRI (Global Reporting Initiative)</label>
+                </div>
+                <div class="option">
+                    <input type="radio" id="q12b" name="q12" value="b">
+                    <label for="q12b">b) TCFD (Task Force on Climate-related Financial Disclosures)</label>
+                </div>
+                <div class="option">
+                    <input type="radio" id="q12c" name="q12" value="c">
+                    <label for="q12c">c) ISO 14001</label>
+                </div>
+                <div class="option">
+                    <input type="radio" id="q12d" name="q12" value="d">
+                    <label for="q12d">d) SA8000</label>
+                </div>
+            </div>
+            <button class="show-answer-btn" onclick="checkAnswer(12, 'b', 'mcq')">Show Answer</button>
+            <div class="answer-section" id="answer12">
+                <div class="answer-label">✓ Correct Answer: b) TCFD (Task Force on Climate-related Financial Disclosures)</div>
+                <div class="explanation">
+                    <div class="explanation-title">💡 Explanation:</div>
+                    TCFD focuses specifically on climate-related financial risk and encourages firms to disclose how climate risk affects strategy, risk management, and financial planning. Shell's detailed climate scenario analysis with financial implications is characteristic of TCFD reporting. GRI is broader and focuses on stakeholder impact, not just financial climate risk.
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 13 -->
+        <div class="question-card" data-question="13">
+            <div class="question-header">
+                <span class="question-number">Question 13</span>
+                <span class="question-type">True/False</span>
+            </div>
+            <div class="question-text">
+                True or False: Poor ESG reporting quality can lead to mispricing in financial markets and undermine investor trust.
+            </div>
+            <div class="hint-box">
+                <span class="hint-icon">📍</span>
+                <span class="hint-text">Hint: Refer to Slide 10: Impact of ESG Reporting Quality</span>
+            </div>
+            <div class="options">
+                <div class="option">
+                    <input type="radio" id="q13a" name="q13" value="true">
+                    <label for="q13a">True</label>
+                </div>
+                <div class="option">
+                    <input type="radio" id="q13b" name="q13" value="false">
+                    <label for="q13b">False</label>
+                </div>
+            </div>
+            <button class="show-answer-btn" onclick="checkAnswer(13, 'true', 'tf')">Show Answer</button>
+            <div class="answer-section" id="answer13">
+                <div class="answer-label">✓ Correct Answer: True</div>
+                <div class="explanation">
+                    <div class="explanation-title">💡 Explanation:</div>
+                    Poor ESG reporting increases information risk, leads to mispricing of assets, and can undermine trust in markets. The H&M greenwashing scandal demonstrated this—misleading sustainability claims resulted in fines, forced label removals, and stock price decline as investors lost trust in the company's ESG data.
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 14 -->
+        <div class="question-card" data-question="14">
+            <div class="question-header">
+                <span class="question-number">Question 14</span>
+                <span class="question-type">Multiple Choice</span>
+            </div>
+            <div class="question-text">
+                Apple reports that Scope 3 emissions represent 98% of its total carbon footprint but these rely heavily on supplier estimates. Scope 3 emissions include:
+            </div>
+            <div class="hint-box">
+                <span class="hint-icon">📍</span>
+                <span class="hint-text">Hint: Refer to Slide 11: Where to Find ESG Data & What Gets Measured</span>
+            </div>
+            <div class="options">
+                <div class="option">
+                    <input type="radio" id="q14a" name="q14" value="a">
+                    <label for="q14a">a) Direct emissions from company-owned facilities</label>
+                </div>
+                <div class="option">
+                    <input type="radio" id="q14b" name="q14" value="b">
+                    <label for="q14b">b) Emissions from purchased electricity</label>
+                </div>
+                <div class="option">
+                    <input type="radio" id="q14c" name="q14" value="c">
+                    <label for="q14c">c) Emissions from the entire value chain including suppliers, manufacturing, and customer use</label>
+                </div>
+                <div class="option">
+                    <input type="radio" id="q14d" name="q14" value="d">
+                    <label for="q14d">d) Only emissions from employee commuting</label>
+                </div>
+            </div>
+            <button class="show-answer-btn" onclick="checkAnswer(14, 'c', 'mcq')">Show Answer</button>
+            <div class="answer-section" id="answer14">
+                <div class="answer-label">✓ Correct Answer: c) Emissions from the entire value chain including suppliers, manufacturing, and customer use</div>
+                <div class="explanation">
+                    <div class="explanation-title">💡 Explanation:</div>
+                    Scope 1 = direct emissions from owned facilities. Scope 2 = emissions from purchased electricity. Scope 3 = all indirect emissions from the entire value chain and supply network—manufacturing, shipping, customer product use, etc. Scope 3 is often the largest risk but hardest to measure accurately because it relies on estimates from many external parties.
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 15 -->
+        <div class="question-card" data-question="15">
+            <div class="question-header">
+                <span class="question-number">Question 15</span>
+                <span class="question-type">Multiple Choice</span>
+            </div>
+            <div class="question-text">
+                Poland issued a €1 billion "green bond" in 2016 to improve coal plant efficiency. Unilever secured a €3 billion sustainability-linked loan where interest rates change based on hitting ESG targets. What is the main risk common to both instruments?
+            </div>
+            <div class="hint-box">
+                <span class="hint-icon">📍</span>
+                <span class="hint-text">Hint: Refer to Slides 12 & 13: ESG Embedded in Finance</span>
+            </div>
+            <div class="options">
+                <div class="option">
+                    <input type="radio" id="q15a" name="q15" value="a">
+                    <label for="q15a">a) They always have higher interest rates than regular bonds/loans</label>
+                </div>
+                <div class="option">
+                    <input type="radio" id="q15b" name="q15" value="b">
+                    <label for="q15b">b) Weak definitions, easy targets, and inadequate verification can lead to greenwashing</label>
+                </div>
+                <div class="option">
+                    <input type="radio" id="q15c" name="q15" value="c">
+                    <label for="q15c">c) They cannot be traded on public markets</label>
+                </div>
+                <div class="option">
+                    <input type="radio" id="q15d" name="q15" value="d">
+                    <label for="q15d">d) They are illegal in most developed countries</label>
+                </div>
+            </div>
+            <button class="show-answer-btn" onclick="checkAnswer(15, 'b', 'mcq')">Show Answer</button>
+            <div class="answer-section" id="answer15">
+                <div class="answer-label">✓ Correct Answer: b) Weak definitions, easy targets, and inadequate verification can lead to greenwashing</div>
+                <div class="explanation">
+                    <div class="explanation-title">💡 Explanation:</div>
+                    Both green bonds and sustainability-linked loans face greenwashing risks. Green bonds can fund questionable "green" projects (like Poland's coal efficiency improvements). Sustainability-linked loans can have targets that are too easy to achieve or poorly defined metrics. Without strong verification, third-party assurance, and clear standards, these instruments can mislead investors about genuine ESG impact.
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <button class="submit-quiz-btn" onclick="calculateFinalScore()">🎯 Submit Quiz & See Final Score</button>
+
+    <div id="finalScoreSection" style="display: none;"></div>
+
+</div>
+
+<script>
+    let score = 0;
+    let answeredQuestions = new Set();
+    const totalQuestions = 15;
+
+    function checkAnswer(questionNum, correctAnswer, type) {
+        const answerSection = document.getElementById('answer' + questionNum);
+        
+        // If already shown, just toggle visibility
+        if (answerSection.classList.contains('show')) {
+            answerSection.classList.remove('show');
+            return;
+        }
+
+        let userAnswer;
+        let isCorrect = false;
+
+        if (type === 'mcq' || type === 'tf') {
+            const selectedOption = document.querySelector(`input[name="q${questionNum}"]:checked`);
+            if (!selectedOption) {
+                alert('Please select an answer first!');
+                return;
+            }
+            userAnswer = selectedOption.value;
+            isCorrect = userAnswer === correctAnswer;
+        } else if (type === 'fill') {
+            const input = document.getElementById('q' + questionNum + 'input');
+            userAnswer = input.value.trim().toLowerCase();
+            correctAnswer = correctAnswer.toLowerCase();
+            isCorrect = userAnswer === correctAnswer;
+        }
+
+        // Update score if this is the first time answering this question
+        if (!answeredQuestions.has(questionNum)) {
+            if (isCorrect) {
+                score++;
+            }
+            answeredQuestions.add(questionNum);
+            updateScoreboard();
+        }
+
+        // Show answer with appropriate styling
+        answerSection.classList.add('show');
+        if (isCorrect) {
+            answerSection.classList.add('correct');
+            answerSection.classList.remove('incorrect', 'neutral');
+        } else {
+            answerSection.classList.add('incorrect');
+            answerSection.classList.remove('correct', 'neutral');
+        }
+    }
+
+    function updateScoreboard() {
+        document.getElementById('answeredCount').textContent = `${answeredQuestions.size} / ${totalQuestions}`;
+        document.getElementById('currentScore').textContent = score;
+        const percentage = Math.round((answeredQuestions.size / totalQuestions) * 100);
+        document.getElementById('progressPercent').textContent = percentage + '%';
+    }
+
+    function calculateFinalScore() {
+        if (answeredQuestions.size < totalQuestions) {
+            const unanswered = totalQuestions - answeredQuestions.size;
+            if (!confirm(`You have ${unanswered} unanswered question(s). Submit anyway?`)) {
+                return;
+            }
+        }
+
+        const percentage = Math.round((score / totalQuestions) * 100);
+        let performanceMessage = '';
+        let performanceColor = '';
+
+        if (percentage >= 90) {
+            performanceMessage = '🌟 Outstanding! You have an excellent grasp of ESG concepts!';
+            performanceColor = '#00b894';
+        } else if (percentage >= 75) {
+            performanceMessage = '🎉 Great job! You understand ESG principles well!';
+            performanceColor = '#00cec9';
+        } else if (percentage >= 60) {
+            performanceMessage = '👍 Good effort! Review the slides to strengthen your knowledge.';
+            performanceColor = '#fdcb6e';
+        } else {
+            performanceMessage = '📚 Keep studying! Review the lecture slides and try again.';
+            performanceColor = '#ff7675';
+        }
+
+        const finalScoreHTML = `
+            <div class="final-score">
+                <h2>Quiz Complete! 🎓</h2>
+                <div class="final-percentage" style="background: linear-gradient(135deg, ${performanceColor} 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                    ${percentage}%
+                </div>
+                <p style="font-size: 1.5em; margin: 20px 0;">
+                    <strong>Score: ${score} / ${totalQuestions}</strong>
+                </p>
+                <p class="performance-message">${performanceMessage}</p>
+                <button class="restart-btn" onclick="location.reload()">🔄 Retake Quiz</button>
+                <button class="restart-btn" onclick="window.location.href='index.html'" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); margin-left: 15px;">
+                    📚 Back to Slides
+                </button>
+            </div>
+        `;
+
+        document.getElementById('finalScoreSection').innerHTML = finalScoreHTML;
+        document.getElementById('finalScoreSection').style.display = 'block';
+        document.getElementById('finalScoreSection').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Initialize
+    updateScoreboard();
+</script>
+```
+
+</body>
+</html>
